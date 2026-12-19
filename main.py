@@ -17,6 +17,9 @@ def pick_output_dir():
 
 def main():
     data = ENTRY_FILE.read_bytes()
+    if not data.strip():
+        print("entry.txt is empty, refusing to write an empty entry", file=sys.stderr)
+        return 1
     target = pick_output_dir() / OUTPUT_NAME
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
